@@ -1429,6 +1429,29 @@ setInterval(() => {
 }, 1000);
 
 </script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    getDocs
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCXBz-WEn9XJkYHxvSlOpfBh7oP8kKvIGM",
+    authDomain: "free-uc-shadow.firebaseapp.com",
+    projectId: "free-uc-shadow",
+    storageBucket: "free-uc-shadow.firebasestorage.app",
+    messagingSenderId: "567945629378",
+    appId: "1:567945629378:web:7e12fcc0650d7eb0d0f55b",
+    measurementId: "G-MH2CSN6HTF"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.db = db;
+  </script>
 </body>
   </html>
   
