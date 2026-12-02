@@ -1,0 +1,1434 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08080d">
+<title>FREE UC | SHADOW</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#08080d;
+  --panel:#111119;
+  --panel2:#171722;
+  --red:#ff2448;
+  --purple:#a855f7;
+  --blue:#249bff;
+  --gold:#ffc342;
+  --text:#f5f5fa;
+  --muted:#888897;
+  --border:rgba(255,255,255,.08);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% -20%,#351020 0%,transparent 55%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Rajdhani',sans-serif;
+  min-height:100vh;
+  padding-bottom:95px;
+}
+
+button {
+  font-family:inherit;
+  cursor:pointer;
+  border:0;
+  color:white;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:17px 16px;
+  border-bottom:1px solid var(--border);
+  background:#09090feF;
+  position:sticky;
+  top:0;
+  z-index:20;
+  backdrop-filter:blur(15px);
+}
+
+.logo {
+  font-family:Orbitron,sans-serif;
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.logo span {color:var(--red)}
+
+.balance {
+  background:#1a131b;
+  border:1px solid #572039;
+  padding:8px 13px;
+  border-radius:12px;
+  color:#ffcc55;
+  font-weight:700;
+}
+
+main {
+  max-width:650px;
+  margin:auto;
+  padding:15px;
+}
+
+.section {
+  display:none;
+  animation:appear .35s ease;
+}
+
+.section.active {display:block}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(9px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.heading {
+  font-family:Orbitron,sans-serif;
+  font-size:19px;
+  margin:12px 0 18px;
+}
+
+.heading span {color:var(--red)}
+
+.card {
+  background:linear-gradient(145deg,#171721,#101017);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:17px;
+  margin-bottom:14px;
+  box-shadow:0 8px 25px #0004;
+}
+
+.muted {color:var(--muted)}
+.small {font-size:13px}
+
+.primary {
+  background:linear-gradient(100deg,#ff2448,#b30e40);
+  padding:12px 18px;
+  border-radius:11px;
+  font-weight:700;
+  box-shadow:0 5px 18px #ff244833;
+}
+
+.secondary {
+  background:#292936;
+  padding:11px 16px;
+  border-radius:10px;
+}
+
+.full {width:100%}
+
+/* TAP */
+
+.tap-card {
+  text-align:center;
+  overflow:hidden;
+  position:relative;
+}
+
+.tap-card h2 {
+  font-family:Orbitron,sans-serif;
+  font-size:17px;
+  margin-bottom:8px;
+}
+
+.tap-card h2 span {color:var(--red)}
+
+.tap-stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:17px 0;
+}
+
+.stat {
+  background:#0b0b12;
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:12px;
+}
+
+.stat strong {
+  display:block;
+  font-size:22px;
+  color:#ffc64e;
+}
+
+.coin-area {
+  position:relative;
+  height:240px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.coin {
+  width:175px;
+  height:175px;
+  border-radius:50%;
+  border:7px solid #e5a82e;
+  background:
+    radial-gradient(circle at 35% 30%,#fff4a6,#e5a12b 45%,#8e4a0b 85%);
+  box-shadow:
+    0 0 20px #ffb52b88,
+    0 0 55px #ff8b1e33,
+    inset 0 0 15px #fff9;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#542b08;
+  font-family:Orbitron,sans-serif;
+  font-size:25px;
+  font-weight:900;
+  user-select:none;
+  transition:transform .25s;
+  cursor:pointer;
+}
+
+.coin:active {transform:scale(.91) rotate(360deg)}
+
+.coin.spinning {
+  animation:coinSpin .65s ease;
+}
+
+@keyframes coinSpin {
+  from {transform:rotate(0)}
+  to {transform:rotate(360deg)}
+}
+
+.tap-rain {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.rain-drop {
+  position:absolute;
+  top:-20px;
+  width:2px;
+  height:15px;
+  background:#ff315b;
+  opacity:.7;
+  animation:rainFall 1.8s linear forwards;
+}
+
+@keyframes rainFall {
+  to {transform:translateY(260px);opacity:0}
+}
+
+.tap-button {
+  width:100%;
+  background:linear-gradient(90deg,#e51d42,#9e123f);
+  padding:15px;
+  border-radius:13px;
+  font-family:Orbitron,sans-serif;
+  font-size:14px;
+  font-weight:800;
+}
+
+/* TASKS */
+
+.task {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.task-info {flex:1}
+
+.task-info strong {
+  display:block;
+  font-size:16px;
+}
+
+.reward-label {
+  color:#ffc64e;
+  font-weight:700;
+}
+
+/* CASES */
+
+.case-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.case-box {
+  background:linear-gradient(145deg,#1b1b27,#101017);
+  border:1px solid #343442;
+  border-radius:15px;
+  padding:15px 10px;
+  text-align:center;
+}
+
+.case-icon {
+  font-size:42px;
+  margin:8px 0;
+  filter:drop-shadow(0 0 12px #ff244855);
+}
+
+.case-box h3 {
+  font-family:Orbitron,sans-serif;
+  font-size:13px;
+}
+
+.case-box p {
+  color:var(--muted);
+  margin:7px 0 12px;
+}
+
+.shadow-case {
+  grid-column:1/-1;
+  border:1px solid #8e38c8;
+  background:
+    radial-gradient(circle at 50% 0%,#54207955,transparent 70%),
+    #100b19;
+  box-shadow:0 0 22px #9b35df22;
+  position:relative;
+  overflow:hidden;
+}
+
+.shadow-case .case-icon {
+  filter:drop-shadow(0 0 17px #bd55ff);
+  animation:shadowPulse 3s ease-in-out infinite;
+}
+
+@keyframes shadowPulse {
+  50% {filter:drop-shadow(0 0 28px #c04aff)}
+}
+
+/* PROFILE */
+
+.profile-top {
+  text-align:center;
+  padding:22px 12px;
+}
+
+.avatar-wrap {
+  width:112px;
+  height:112px;
+  margin:0 auto 14px;
+  position:relative;
+  border-radius:50%;
+}
+
+.avatar {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  background:#252532;
+  border:3px solid #555;
+  position:relative;
+  z-index:2;
+}
+
+.avatar-aura {
+  position:absolute;
+  inset:-9px;
+  border-radius:50%;
+  border:3px solid transparent;
+  animation:auraRotate 20s linear infinite;
+}
+
+@keyframes auraRotate {
+  to {transform:rotate(360deg)}
+}
+
+.avatar-wrap.gm .avatar-aura {
+  border-top-color:#219dff;
+  border-bottom-color:#219dff;
+  box-shadow:0 0 20px #168bff77;
+}
+
+.avatar-wrap.legend .avatar-aura {
+  border-top-color:#ffcf4b;
+  border-bottom-color:#ff9c1d;
+  box-shadow:0 0 23px #ffb52c77;
+  animation-duration:24s;
+}
+
+.avatar-wrap.imperator .avatar-aura {
+  border-top-color:#ff5a24;
+  border-bottom-color:#ff2424;
+  box-shadow:0 0 25px #ff3b2277;
+  animation-duration:15s;
+}
+
+.avatar-wrap.shadow .avatar-aura {
+  border:4px solid transparent;
+  border-top-color:#bd43ff;
+  border-bottom-color:#7213b6;
+  box-shadow:0 0 30px #9a32ff99;
+  animation-duration:28s;
+}
+
+.profile-name {
+  font-family:Orbitron,sans-serif;
+  font-size:19px;
+  margin-bottom:7px;
+}
+
+.rank-label {
+  display:inline-block;
+  padding:6px 15px;
+  border-radius:30px;
+  background:#292936;
+  color:#fff;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.profile-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.profile-grid .stat {text-align:center}
+
+/* RANKS */
+
+.rank-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:13px;
+  border-bottom:1px solid var(--border);
+}
+
+.rank-row:last-child {border:0}
+
+.rank-name {
+  font-family:Orbitron,sans-serif;
+  font-size:12px;
+  font-weight:700;
+}
+
+.rank-price {
+  color:#ffc64e;
+  font-weight:700;
+}
+
+/* REWARDS */
+
+.reward-item {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.reward-item:last-child {border:0}
+
+/* LEADERBOARD */
+
+.leader-row {
+  display:flex;
+  justify-content:space-between;
+  padding:13px;
+  border-bottom:1px solid var(--border);
+}
+
+/* NAVIGATION */
+
+.bottom-nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:50;
+  display:flex;
+  overflow-x:auto;
+  gap:4px;
+  padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+  background:#0c0c13f5;
+  border-top:1px solid #ffffff15;
+  backdrop-filter:blur(18px);
+  scrollbar-width:none;
+}
+
+.bottom-nav::-webkit-scrollbar {display:none}
+
+.nav-btn {
+  flex:1 0 65px;
+  min-width:60px;
+  padding:6px 3px;
+  border-radius:10px;
+  background:transparent;
+  color:#777785;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.nav-btn .nav-icon {font-size:19px}
+
+.nav-btn.active {
+  color:#ff345a;
+  background:#ff244817;
+  box-shadow:inset 0 0 12px #ff244811;
+}
+
+/* MODAL */
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#000c;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal.show {display:flex}
+
+.modal-box {
+  width:100%;
+  max-width:380px;
+  background:#171721;
+  border:1px solid #454553;
+  border-radius:18px;
+  padding:22px;
+  text-align:center;
+}
+
+.modal-box h2 {
+  font-family:Orbitron,sans-serif;
+  font-size:17px;
+  margin-bottom:12px;
+}
+
+.modal-box p {
+  color:#aaa;
+  margin-bottom:18px;
+}
+
+.progress {
+  height:8px;
+  background:#292936;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+
+.progress-bar {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#ff2448,#b54bff);
+  border-radius:20px;
+}
+
+input[type=file] {display:none}
+
+.avatar-upload {
+  display:inline-block;
+  padding:9px 15px;
+  background:#282834;
+  border-radius:10px;
+  margin:8px 0;
+  cursor:pointer;
+}
+
+@media(max-width:370px) {
+  main {padding:10px}
+  .coin {width:155px;height:155px}
+  .case-grid {gap:8px}
+  .heading {font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="logo">FREE UC <span>| SHADOW</span></div>
+  <div class="balance">🪙 <span id="balance">0.00</span></div>
+</header>
+
+<main>
+
+<!-- TAP -->
+<section class="section active" id="tap">
+  <h2 class="heading">SHADOW <span>TAP</span></h2>
+
+  <div class="card tap-card">
+    <h2>COLLECT <span>POINTS</span></h2>
+    <p class="muted">Har bir bosishda +0.02 ball</p>
+
+    <div class="tap-stats">
+      <div class="stat">
+        <span class="small muted">Qolgan TAP</span>
+        <strong id="tapLimit">120</strong>
+      </div>
+      <div class="stat">
+        <span class="small muted">Yangilanish</span>
+        <strong id="tapTimer">--:--:--</strong>
+      </div>
+    </div>
+
+    <div class="coin-area">
+      <div class="tap-rain" id="tapRain"></div>
+      <div class="coin" id="coin">UC</div>
+    </div>
+
+    <button class="tap-button" id="tapButton">
+      TAP TO EARN
+    </button>
+    <p class="small muted" style="margin-top:12px">
+      Har bir bosish uchun 0.02 ball
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="task">
+      <div class="task-info">
+        <strong>Jami to‘plangan ball</strong>
+        <span class="muted small">Sening hisobing</span>
+      </div>
+      <strong class="reward-label" id="totalPoints">0.00</strong>
+    </div>
+  </div>
+</section>
+
+<!-- TASKS -->
+<section class="section" id="tasks">
+  <h2 class="heading">DAILY <span>TASKS</span></h2>
+
+  <div class="card task">
+    <div class="task-info">
+      <strong>Daily bonus</strong>
+      <span class="small muted">Kunlik mukofot</span>
+      <span class="reward-label">+0.0001 ball</span>
+    </div>
+    <button class="primary" id="dailyBtn">CLAIM</button>
+  </div>
+
+  <div class="card task">
+    <div class="task-info">
+      <strong>Qoidalar bilan tanishish</strong>
+      <span class="small muted">Bir martalik bonus</span>
+      <span class="reward-label">+0.0001 ball</span>
+    </div>
+    <button class="primary" id="rulesBtn">CLAIM</button>
+  </div>
+
+  <div class="card">
+    <div class="task-info">
+      <strong>Telegram kanal</strong>
+      <span class="small muted">Yangiliklar kanaliga obuna bo‘l</span>
+      <span class="reward-label">+0.5 ball</span>
+    </div>
+    <button class="primary full" id="telegramCheck" style="margin-top:13px">
+      OBUNANI TEKSHIRISH
+    </button>
+    <a href="https://t.me/free_uc_yangiliklar"
+       target="_blank"
+       style="display:block;text-align:center;color:#50aaff;margin-top:12px">
+      TELEGRAM KANALGA O‘TISH
+    </a>
+  </div>
+
+  <div class="card" style="text-align:center">
+    <h3 style="font-family:Orbitron">DAILY SPIN</h3>
+    <p class="muted small" style="margin:8px 0 15px">
+      Har kuni bir marta aylantir
+    </p>
+    <div style="font-size:43px;margin:10px">🎡</div>
+    <button class="primary full" id="spinBtn">SPIN</button>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="section" id="cases">
+  <h2 class="heading">LUCKY <span>CASES</span></h2>
+
+  <div class="case-grid">
+
+    <div class="case-box">
+      <div class="case-icon">📦</div>
+      <h3>CASE 01</h3>
+      <p>1 ball</p>
+      <button class="primary full" data-case="1">OPEN</button>
+    </div>
+
+    <div class="case-box">
+      <div class="case-icon">🎁</div>
+      <h3>CASE 02</h3>
+      <p>3 ball</p>
+      <button class="primary full" data-case="2">OPEN</button>
+    </div>
+
+    <div class="case-box">
+      <div class="case-icon">💎</div>
+      <h3>CASE 03</h3>
+      <p>5 ball</p>
+      <button class="primary full" data-case="3">OPEN</button>
+    </div>
+
+    <div class="case-box">
+      <div class="case-icon">👑</div>
+      <h3>CASE 04</h3>
+      <p>8 ball</p>
+      <button class="primary full" data-case="4">OPEN</button>
+    </div>
+
+    <div class="case-box shadow-case">
+      <div class="case-icon">🌑</div>
+      <h3 style="color:#d38aff">SHADOW'S CASE</h3>
+      <p>Faqat SHADOW rank uchun · Haftada 1 marta</p>
+      <button class="primary full" id="shadowCaseBtn">
+        OPEN SHADOW CASE
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="section" id="top">
+  <h2 class="heading">TOP <span>10</span></h2>
+
+  <div class="card">
+    <h3 style="font-family:Orbitron;margin-bottom:12px">
+      LEADERBOARD
+    </h3>
+    <div id="leaderboard">
+      <p class="muted small">
+        Haqiqiy TOP 10 uchun serverdagi umumiy reyting ulanishi kerak.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="section" id="profile">
+  <h2 class="heading">MY <span>PROFILE</span></h2>
+
+  <div class="card profile-top">
+    <div class="avatar-wrap" id="avatarWrap">
+      <div class="avatar-aura"></div>
+      <img class="avatar" id="avatar"
+           src="https://placehold.co/200x200/171721/ffffff?text=PLAYER"
+           alt="Profile avatar">
+    </div>
+
+    <label class="avatar-upload" for="avatarInput">
+      📷 CHANGE AVATAR
+    </label>
+    <input type="file" id="avatarInput" accept="image/*">
+
+    <h2 class="profile-name" id="profileName">PLAYER</h2>
+    <span class="rank-label" id="profileRank">DEFAULT</span>
+
+    <p class="muted small" style="margin-top:10px" id="shadowStatus">
+      Account status
+    </p>
+  </div>
+
+  <div class="profile-grid">
+    <div class="stat">
+      <span class="muted small">BALL</span>
+      <strong id="profilePoints">0.00</strong>
+    </div>
+    <div class="stat">
+      <span class="muted small">LEVEL</span>
+      <strong id="profileLevel">1</strong>
+    </div>
+    <div class="stat">
+      <span class="muted small">XP</span>
+      <strong id="profileXP">0</strong>
+    </div>
+    <div class="stat">
+      <span class="muted small">RANK</span>
+      <strong id="profileRankSmall">DEFAULT</strong>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <strong>LEVEL PROGRESS</strong>
+    <div class="progress">
+      <div class="progress-bar" id="levelProgress"></div>
+    </div>
+    <p class="small muted" id="levelText">0 / 100 XP</p>
+  </div>
+</section>
+
+<!-- RANKS -->
+<section class="section" id="ranks">
+  <h2 class="heading">RANK <span>SYSTEM</span></h2>
+
+  <div class="card">
+    <div class="rank-row">
+      <span class="rank-name">DEFAULT</span>
+      <span class="rank-price">0 BALL</span>
+    </div>
+    <div class="rank-row">
+      <span class="rank-name">USUAL</span>
+      <span class="rank-price">60 BALL</span>
+    </div>
+    <div class="rank-row">
+      <span class="rank-name">PROFESSIONAL</span>
+      <span class="rank-price">180 BALL</span>
+    </div>
+    <div class="rank-row">
+      <span class="rank-name">GRANDMASTER</span>
+      <span class="rank-price">360 BALL</span>
+    </div>
+    <div class="rank-row">
+      <span class="rank-name">LEGEND</span>
+      <span class="rank-price">800 BALL</span>
+    </div>
+    <div class="rank-row">
+      <span class="rank-name">IMPERATOR</span>
+      <span class="rank-price">1500 BALL</span>
+    </div>
+    <div class="rank-row">
+      <span class="rank-name" style="color:#ce83ff">SHADOW</span>
+      <button class="primary" id="shadowBuy">
+        SOTIB OLISH
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-family:Orbitron;color:#d38aff">
+      SHADOW PRIVILEGES
+    </h3>
+    <p class="small muted" style="margin-top:10px">
+      Maxsus qora-binafsha aura, maxsus profil ko‘rinishi va SHADOW CASE imkoniyati.
+    </p>
+  </div>
+</section>
+
+<!-- REWARDS -->
+<section class="section" id="rewards">
+  <h2 class="heading">MY <span>REWARDS</span></h2>
+
+  <div class="card">
+    <h3 style="font-family:Orbitron;margin-bottom:12px">
+      INVENTORY
+    </h3>
+    <div id="rewardsList">
+      <p class="muted small">Hozircha mukofot yo‘q.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-family:Orbitron;margin-bottom:12px">
+      SOLD HISTORY
+    </h3>
+    <div id="soldList">
+      <p class="muted small">Sotilgan mukofotlar yo‘q.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+
+  <button class="nav-btn active" data-page="tap">
+    <span class="nav-icon">🪙</span>
+    TAP
+  </button>
+
+  <button class="nav-btn" data-page="tasks">
+    <span class="nav-icon">📋</span>
+    TASKS
+  </button>
+
+  <button class="nav-btn" data-page="cases">
+    <span class="nav-icon">🎁</span>
+    CASES
+  </button>
+
+  <button class="nav-btn" data-page="top">
+    <span class="nav-icon">🏆</span>
+    TOP 10
+  </button>
+
+  <button class="nav-btn" data-page="profile">
+    <span class="nav-icon">👤</span>
+    PROFILE
+  </button>
+
+  <button class="nav-btn" data-page="ranks">
+    <span class="nav-icon">👑</span>
+    RANKS
+  </button>
+
+  <button class="nav-btn" data-page="rewards">
+    <span class="nav-icon">🎒</span>
+    REWARDS
+  </button>
+
+</nav>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h2 id="modalTitle">SHADOW</h2>
+    <p id="modalText">Natija</p>
+    <button class="primary full" id="modalClose">
+      CLOSE
+    </button>
+  </div>
+</div>
+
+
+<script>
+const KEY = "freeuc_shadow_ultimate_v2";
+
+let data = {
+  points: 0,
+  taps: 0,
+  tapResetAt: 0,
+  dailyDate: "",
+  rulesDate: "",
+  spinDate: "",
+  shadow: false,
+  shadowLastOpen: 0,
+  avatar: "",
+  avatarChangedAt: 0,
+  rewards: [],
+  sold: [],
+  xp: 0,
+  telegramBonus: false
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY));
+  if (saved && typeof saved === "object") {
+    data = { ...data, ...saved };
+  }
+} catch (e) {
+  console.log("Saved data could not be loaded");
+}
+
+data.points = Number(data.points) || 0;
+data.taps = Number(data.taps) || 0;
+data.xp = Number(data.xp) || 0;
+data.rewards = Array.isArray(data.rewards) ? data.rewards : [];
+data.sold = Array.isArray(data.sold) ? data.sold : [];
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data));
+  } catch (e) {
+    alert("Saqlash uchun xotira yetarli emas.");
+  }
+  render();
+}
+
+function today() {
+  return new Date().toLocaleDateString("en-CA");
+}
+
+function showModal(title, message) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalText").textContent = message;
+  document.getElementById("modal").classList.add("show");
+}
+
+document.getElementById("modalClose").onclick = () => {
+  document.getElementById("modal").classList.remove("show");
+};
+
+// NAVIGATION
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const page = btn.dataset.page;
+
+    document.querySelectorAll(".section").forEach(section => {
+      section.classList.remove("active");
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(nav => {
+      nav.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+    btn.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+// RANK SYSTEM
+
+function getRank() {
+  if (data.shadow) return "SHADOW";
+  if (data.points >= 1500) return "IMPERATOR";
+  if (data.points >= 800) return "LEGEND";
+  if (data.points >= 360) return "GRANDMASTER";
+  if (data.points >= 180) return "PROFESSIONAL";
+  if (data.points >= 60) return "USUAL";
+  return "DEFAULT";
+}
+
+function getTapLimit() {
+  return data.shadow ? 200 : 120;
+}
+
+function getLevel() {
+  return Math.floor(data.xp / 100) + 1;
+}
+
+// TAP TIMER
+
+function updateTapReset() {
+  if (!data.tapResetAt) return;
+
+  if (Date.now() >= data.tapResetAt) {
+    data.taps = 0;
+    data.tapResetAt = 0;
+    save();
+  }
+}
+
+function formatTime(ms) {
+  const seconds = Math.max(0, Math.floor(ms / 1000));
+  const h = String(Math.floor(seconds / 3600)).padStart(2, "0");
+  const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+  const s = String(seconds % 60).padStart(2, "0");
+  return `${h}:${m}:${s}`;
+}
+
+function renderTapTimer() {
+  updateTapReset();
+
+  const remaining = getTapLimit() - data.taps;
+
+  document.getElementById("tapLimit").textContent =
+    Math.max(0, remaining);
+
+  document.getElementById("tapTimer").textContent =
+    data.tapResetAt
+      ? formatTime(data.tapResetAt - Date.now())
+      : "READY";
+}
+
+// TAP ANIMATION
+
+function makeRain() {
+  const rain = document.getElementById("tapRain");
+
+  for (let i = 0; i < 12; i++) {
+    const drop = document.createElement("div");
+    drop.className = "rain-drop";
+    drop.style.left = Math.random() * 100 + "%";
+    drop.style.animationDelay = Math.random() * 0.5 + "s";
+    rain.appendChild(drop);
+
+    setTimeout(() => drop.remove(), 2500);
+  }
+}
+
+function tap() {
+  updateTapReset();
+
+  if (data.taps >= getTapLimit()) {
+    if (!data.tapResetAt) {
+      data.tapResetAt = Date.now() + 6 * 60 * 60 * 1000;
+      save();
+    }
+
+    showModal("TAP LIMIT", "Limit tugadi. 6 soatdan keyin qayta urinib ko‘r.");
+    return;
+  }
+
+  data.taps++;
+  data.points = Number((data.points + 0.02).toFixed(4));
+  data.xp += 1;
+
+  if (data.taps >= getTapLimit()) {
+    data.tapResetAt = Date.now() + 6 * 60 * 60 * 1000;
+  }
+
+  const coin = document.getElementById("coin");
+  coin.classList.remove("spinning");
+  void coin.offsetWidth;
+  coin.classList.add("spinning");
+
+  makeRain();
+  save();
+}
+
+document.getElementById("tapButton").onclick = tap;
+document.getElementById("coin").onclick = tap;
+
+// DAILY TASKS
+
+document.getElementById("dailyBtn").onclick = () => {
+  if (data.dailyDate === today()) {
+    showModal("DAILY BONUS", "Bugungi bonusni olib bo‘lgansan.");
+    return;
+  }
+
+  data.dailyDate = today();
+  data.points = Number((data.points + 0.0001).toFixed(4));
+  save();
+  showModal("BONUS!", "+0.0001 ball qo‘shildi.");
+};
+
+document.getElementById("rulesBtn").onclick = () => {
+  if (data.rulesDate) {
+    showModal("RULES", "Bu bonus avval olingan.");
+    return;
+  }
+
+  data.rulesDate = today();
+  data.points = Number((data.points + 0.0001).toFixed(4));
+  save();
+  showModal("BONUS!", "+0.0001 ball qo‘shildi.");
+};
+
+// TELEGRAM
+
+document.getElementById("telegramCheck").onclick = () => {
+  showModal(
+    "TELEGRAM",
+    "Obunani haqiqiy tekshirish va +0.5 ball berish uchun Telegram bot va server tekshiruvi ulanishi kerak. Hozircha bonus berilmadi."
+  );
+};
+
+// DAILY SPIN
+
+document.getElementById("spinBtn").onclick = () => {
+  if (data.spinDate === today()) {
+    showModal("DAILY SPIN", "Bugungi aylantirish ishlatildi.");
+    return;
+  }
+
+  const prizes = [0.1, 0.2, 0.3, 0.5, 1, 2];
+  const prize = prizes[Math.floor(Math.random() * prizes.length)];
+
+  data.spinDate = today();
+  data.points = Number((data.points + prize).toFixed(4));
+  data.xp += 10;
+
+  save();
+  showModal("YOU WON!", `Tabriklaymiz! ${prize} ball yutding.`);
+};
+
+// CASES
+
+const cases = {
+  1: { cost: 1, prizes: [0.5, 1, 2, 3] },
+  2: { cost: 3, prizes: [1, 2, 3, 5] },
+  3: { cost: 5, prizes: [2, 3, 5, 7] },
+  4: { cost: 8, prizes: [3, 5, 7, 10] }
+};
+
+document.querySelectorAll("[data-case]").forEach(btn => {
+  btn.onclick = () => {
+    const id = btn.dataset.case;
+    const item = cases[id];
+
+    if (data.points < item.cost) {
+      showModal("NOT ENOUGH BALL", "Bu keysni ochish uchun ball yetarli emas.");
+      return;
+    }
+
+    const prize = item.prizes[
+      Math.floor(Math.random() * item.prizes.length)
+    ];
+
+    data.points = Number((data.points - item.cost + prize).toFixed(4));
+    data.xp += 5;
+
+    save();
+    showModal("CASE OPENED!", `Sovg‘ang: ${prize} ball!`);
+  };
+});
+
+// SHADOW CASE
+
+const skins = [
+  { name: "Glacier", value: 60 },
+  { name: "Shroud", value: 45 },
+  { name: "Reaver", value: 35 },
+  { name: "Skittles", value: 25 },
+  { name: "Mummy", value: 20 },
+  { name: "Legendary Skin", value: 15 },
+  { name: "Epic Skin", value: 10 },
+  { name: "Rare Skin", value: 5 }
+];
+
+document.getElementById("shadowCaseBtn").onclick = () => {
+  if (!data.shadow) {
+    showModal("LOCKED", "SHADOW CASE faqat SHADOW akkaunti uchun.");
+    return;
+  }
+
+  const week = 7 * 24 * 60 * 60 * 1000;
+
+  if (data.shadowLastOpen && Date.now() - data.shadowLastOpen < week) {
+    const left = week - (Date.now() - data.shadowLastOpen);
+    showModal("SHADOW CASE", "Keyingi ochishgacha: " + formatTime(left));
+    return;
+  }
+
+  const skin = skins[Math.floor(Math.random() * skins.length)];
+
+  data.shadowLastOpen = Date.now();
+  data.rewards.push({
+    name: skin.name,
+    value: skin.value,
+    date: new Date().toLocaleDateString()
+  });
+
+  data.xp += 20;
+  save();
+
+  showModal(
+    "SHADOW REWARD!",
+    `${skin.name} yutding! Qiymati: ${skin.value} ball.`
+  );
+};
+
+// SELL REWARD
+
+function sellReward(index) {
+  const reward = data.rewards[index];
+
+  if (!reward) return;
+
+  if (!confirm(`${reward.name} ni ${reward.value} ballga sotmoqchimisiz?`)) {
+    return;
+  }
+
+  data.points = Number((data.points + reward.value).toFixed(4));
+
+  data.sold.push({
+    name: reward.name,
+    value: reward.value,
+    date: new Date().toLocaleDateString()
+  });
+
+  data.rewards.splice(index, 1);
+  save();
+
+  showModal("SOLD!", `${reward.name} sotildi. +${reward.value} ball.`);
+}
+
+// RENDER REWARDS
+
+function renderRewards() {
+  const list = document.getElementById("rewardsList");
+  const soldList = document.getElementById("soldList");
+
+  list.replaceChildren();
+  soldList.replaceChildren();
+
+  if (!data.rewards.length) {
+    const p = document.createElement("p");
+    p.className = "muted small";
+    p.textContent = "Hozircha mukofot yo‘q.";
+    list.appendChild(p);
+  }
+
+  data.rewards.forEach((reward, index) => {
+    const row = document.createElement("div");
+    row.className = "reward-item";
+
+    const info = document.createElement("div");
+    const name = document.createElement("strong");
+    name.textContent = "🎁 " + reward.name;
+
+    const value = document.createElement("div");
+    value.className = "small reward-label";
+    value.textContent = reward.value + " ball";
+
+    info.append(name, value);
+
+    const button = document.createElement("button");
+    button.className = "primary";
+    button.textContent = "SELL";
+    button.onclick = () => sellReward(index);
+
+    row.append(info, button);
+    list.appendChild(row);
+  });
+
+  if (!data.sold.length) {
+    const p = document.createElement("p");
+    p.className = "muted small";
+    p.textContent = "Sotilgan mukofotlar yo‘q.";
+    soldList.appendChild(p);
+  }
+
+  data.sold.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "reward-item";
+
+    const name = document.createElement("span");
+    name.textContent = item.name;
+
+    const value = document.createElement("span");
+    value.className = "reward-label";
+    value.textContent = "+" + item.value + " ball";
+
+    row.append(name, value);
+    soldList.appendChild(row);
+  });
+}
+
+// AVATAR
+
+document.getElementById("avatarInput").onchange = event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const day = 24 * 60 * 60 * 1000;
+
+  if (
+    data.avatarChangedAt &&
+    Date.now() - data.avatarChangedAt < day
+  ) {
+    const left = day - (Date.now() - data.avatarChangedAt);
+    showModal("AVATAR", "Yana " + formatTime(left) + " kutishing kerak.");
+    event.target.value = "";
+    return;
+  }
+
+  if (!file.type.startsWith("image/")) {
+    showModal("ERROR", "Faqat rasm tanlash mumkin.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = e => {
+    const image = new Image();
+
+    image.onload = () => {
+      const canvas = document.createElement("canvas");
+      const max = 500;
+
+      let width = image.width;
+      let height = image.height;
+
+      if (width > height && width > max) {
+        height = Math.round(height * max / width);
+        width = max;
+      } else if (height > max) {
+        width = Math.round(width * max / height);
+        height = max;
+      }
+
+      canvas.width = width;
+      canvas.height = height;
+
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(image, 0, 0, width, height);
+
+      data.avatar = canvas.toDataURL("image/jpeg", 0.78);
+      data.avatarChangedAt = Date.now();
+
+      save();
+      showModal("AVATAR UPDATED", "Profil rasming yangilandi.");
+    };
+
+    image.src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+};
+
+// SHADOW PURCHASE
+
+document.getElementById("shadowBuy").onclick = () => {
+  const message =
+    "MEN SHADOW RANK OLMOQCHI EDIM NARX VA AVZALIKLARINI AYTING!";
+
+  window.open(
+    "https://t.me/xlnae?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+};
+
+// PROFILE AND MAIN RENDER
+
+function render() {
+  const rank = getRank();
+  const level = getLevel();
+  const xpInLevel = data.xp % 100;
+
+  document.getElementById("balance").textContent =
+    data.points.toFixed(4);
+
+  document.getElementById("totalPoints").textContent =
+    data.points.toFixed(4);
+
+  document.getElementById("profilePoints").textContent =
+    data.points.toFixed(4);
+
+  document.getElementById("profileRank").textContent = rank;
+  document.getElementById("profileRankSmall").textContent = rank;
+
+  document.getElementById("profileLevel").textContent = level;
+  document.getElementById("profileXP").textContent = data.xp;
+
+  document.getElementById("levelProgress").style.width =
+    xpInLevel + "%";
+
+  document.getElementById("levelText").textContent =
+    `${xpInLevel} / 100 XP`;
+
+  document.getElementById("shadowStatus").textContent =
+    data.shadow ? "SHADOW ACCESS ACTIVE" : "STANDARD ACCOUNT";
+
+  document.getElementById("avatar").src =
+    data.avatar ||
+    "https://placehold.co/200x200/171721/ffffff?text=PLAYER";
+
+  const wrap = document.getElementById("avatarWrap");
+  wrap.className = "avatar-wrap";
+
+  if (rank === "GRANDMASTER") wrap.classList.add("gm");
+  if (rank === "LEGEND") wrap.classList.add("legend");
+  if (rank === "IMPERATOR") wrap.classList.add("imperator");
+  if (rank === "SHADOW") wrap.classList.add("shadow");
+
+  renderRewards();
+  renderTapTimer();
+}
+
+// INITIALIZE
+
+render();
+
+setInterval(() => {
+  renderTapTimer();
+}, 1000);
+
+</script>
+</body>
+  </html>
+  
