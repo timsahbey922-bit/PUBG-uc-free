@@ -1485,17 +1485,43 @@ setInterval(() => {
     }
   });
 
-  onAuthStateChanged(auth, (user) => {
-    if (user) {
-      authStatus.textContent =
-        "Kirdingiz: " + (user.displayName || user.email);
-      loginBtn.textContent = "GOOGLE AKKAUNT Ulangan";
-    } else {
-      authStatus.textContent = "Akkauntga kirmagansiz";
-      loginBtn.textContent = "🔵 GOOGLE BILAN KIRISH";
-    }
-  });
+  
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    authStatus.textContent = "Kirdingiz: " + (user.displayName || user.email);
+    loginBtn.textContent = "GOOGLE AKKAUNT ULANGAN";
 
+    try {
+      const idToken = await user.getIdToken();
+
+      const response = await fetch(
+        "https://tekinn-uc-bot.onrender.com/api/profile",
+        {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${idToken}`
+          }
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Server xatosi");
+      }
+
+      authStatus.textContent = "Google akkaunt ulandi! Profil saqlandi.";
+    } catch (error) {
+      console.error(error);
+      authStatus.textContent = "Profil xatosi: " + error.message;
+    }
+
+  } else {
+    authStatus.textContent = "Akkauntga kirmagansiz";
+    loginBtn.textContent = "🔵 GOOGLE BILAN KIRISH";
+  }
+});
+  
   const leaderboard = document.getElementById("leaderboard");
 
   onSnapshot(collection(db, "players"), (snapshot) => {
