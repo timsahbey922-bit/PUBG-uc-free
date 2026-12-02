@@ -1429,12 +1429,14 @@ setInterval(() => {
 }, 1000);
 
 </script>
-  <script type="module">
+  
+<script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
   import {
     getFirestore,
     collection,
-    getDocs
+    onSnapshot
   } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -1451,6 +1453,61 @@ setInterval(() => {
   const db = getFirestore(app);
 
   window.db = db;
+
+  const leaderboard = document.getElementById("leaderboard");
+
+  onSnapshot(collection(db, "players"), (snapshot) => {
+    const players = [];
+
+    snapshot.forEach((doc) => {
+      if (doc.id === "test-player") return;
+
+      const player = doc.data();
+
+      if (
+        typeof player.username === "string" &&
+        typeof player.points === "number"
+      ) {
+        players.push({
+          username: player.username,
+          points: player.points
+        });
+      }
+    });
+
+    players.sort((a, b) => b.points - a.points);
+
+    const top10 = players.slice(0, 10);
+    leaderboard.replaceChildren();
+
+    if (top10.length === 0) {
+      leaderboard.textContent = "Hozircha o‘yinchilar yo‘q.";
+      return;
+    }
+
+    top10.forEach((player, index) => {
+      const row = document.createElement("div");
+      row.className = "leader-row";
+
+      const name = document.createElement("strong");
+      name.textContent = `${index + 1}. ${player.username}`;
+
+      const points = document.createElement("span");
+      points.textContent = player.points.toFixed(4) + " BALL";
+
+      row.append(name, points);
+      leaderboard.appendChild(row);
+    });
+
+  }, (error) => {
+    console.error("Leaderboard error:", error);
+    leaderboard.textContent = "Reytingni yuklashda xatolik yuz berdi.";
+  });
+</script>
+</body>
+</html>
+
+  
   </script>
 </body>
   </html>
