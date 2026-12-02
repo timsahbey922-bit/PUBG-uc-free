@@ -1436,7 +1436,7 @@ setInterval(() => {
 }, 1000);
 
 </script>
-  
+ 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
@@ -1445,6 +1445,13 @@ setInterval(() => {
     collection,
     onSnapshot
   } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyCXBz-WEn9XJkYHxvSlOpfBh7oP8kKvIGM",
@@ -1458,8 +1465,36 @@ setInterval(() => {
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
 
   window.db = db;
+
+  const loginBtn = document.getElementById("googleLoginBtn");
+  const authStatus = document.getElementById("authStatus");
+
+  loginBtn?.addEventListener("click", async () => {
+    try {
+      loginBtn.disabled = true;
+      await signInWithPopup(auth, provider);
+    } catch (error) {
+      console.error(error);
+      authStatus.textContent = "Xatolik: " + error.message;
+    } finally {
+      loginBtn.disabled = false;
+    }
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      authStatus.textContent =
+        "Kirdingiz: " + (user.displayName || user.email);
+      loginBtn.textContent = "GOOGLE AKKAUNT Ulangan";
+    } else {
+      authStatus.textContent = "Akkauntga kirmagansiz";
+      loginBtn.textContent = "🔵 GOOGLE BILAN KIRISH";
+    }
+  });
 
   const leaderboard = document.getElementById("leaderboard");
 
@@ -1505,11 +1540,15 @@ setInterval(() => {
       row.append(name, points);
       leaderboard.appendChild(row);
     });
-
   }, (error) => {
     console.error("Leaderboard error:", error);
-    leaderboard.textContent = "Reytingni yuklashda xatolik yuz berdi.";
+    leaderboard.textContent = "Reytingni yuklashda xatolik.";
   });
+</script>
+</body>
+</html>
+
+
 </script>
 </body>
 </html>
