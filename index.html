@@ -1817,7 +1817,6 @@ setInterval(() => {
   
 onAuthStateChanged(auth, async (user) => {
   if (user) {
-    alert("SENING UID: " + user.uid);
     authStatus.textContent = "Kirdingiz: " + (user.displayName || user.email);
     loginBtn.textContent = "GOOGLE AKKAUNT ULANGAN";
 
