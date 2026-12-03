@@ -1143,38 +1143,310 @@ document.getElementById("spinBtn").onclick = () => {
   showModal("YOU WON!", `Tabriklaymiz! ${prize} ball yutding.`);
 };
 
-// CASES
+// ========================================
+// FREE UC SHADOW - CASE SYSTEM
+// ========================================
 
 const cases = {
-  1: { cost: 1, prizes: [0.5, 1, 2, 3] },
+  1: { cost: 1, prizes: [0, 0.5, 1, 2, 3] },
   2: { cost: 3, prizes: [1, 2, 3, 5] },
   3: { cost: 5, prizes: [2, 3, 5, 7] },
   4: { cost: 8, prizes: [3, 5, 7, 10] }
 };
 
+// CASE 1 - ANIQ EHTIMOLLAR
+function getCaseOnePrize() {
+  const roll = Math.random() * 100;
+
+  if (roll < 2) return 0;
+  if (roll < 49) return 0.5;
+  if (roll < 97) return 1;
+  if (roll < 99) return 2;
+  return 3;
+}
+
+// ========================================
+// ANIMATION STYLE
+// ========================================
+
+const caseStyle = document.createElement("style");
+
+caseStyle.textContent = `
+.case-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 2, 12, .94);
+  backdrop-filter: blur(12px);
+}
+
+.case-box {
+  width: 88%;
+  max-width: 380px;
+  padding: 28px 20px;
+  text-align: center;
+  border: 1px solid #a855f7;
+  border-radius: 22px;
+  background: linear-gradient(145deg,#17102b,#090713);
+  box-shadow: 0 0 35px #8b35ff66;
+  animation: casePop .5s ease;
+}
+
+.case-title {
+  color: #d8a2ff;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.case-reel {
+  margin: 25px 0;
+  padding: 28px 8px;
+  border: 2px solid #8b5cf6;
+  border-radius: 15px;
+  background: linear-gradient(90deg,#24113d,#090713,#24113d);
+  color: white;
+  font-size: 30px;
+  font-weight: 900;
+  animation: caseGlow 1s infinite alternate;
+}
+
+.case-reel.rolling {
+  animation: caseShake .12s infinite;
+}
+
+.case-result {
+  color: #d8a2ff;
+  font-size: 25px;
+  font-weight: 900;
+  margin: 15px 0;
+}
+
+.case-close {
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 30px;
+  background: linear-gradient(90deg,#9333ea,#6d28d9);
+  color: white;
+  font-weight: 900;
+  margin-top: 12px;
+}
+
+.shadow-reward-list {
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px solid #8b35ff66;
+  border-radius: 15px;
+  background: #100a1d;
+}
+
+.shadow-reward-list h3 {
+  color: #d8a2ff;
+  text-align: center;
+}
+
+.shadow-reward-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 5px;
+  border-bottom: 1px solid #ffffff18;
+  color: white;
+  font-size: 14px;
+}
+
+.shadow-reward-item:last-child {
+  border-bottom: none;
+}
+
+@keyframes casePop {
+  from { transform: scale(.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes caseGlow {
+  from { box-shadow: 0 0 8px #9333ea; }
+  to { box-shadow: 0 0 30px #a855f7; }
+}
+
+@keyframes caseShake {
+  0% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  100% { transform: translateX(-3px); }
+}
+`;
+
+document.head.appendChild(caseStyle);
+
+// ========================================
+// SOUND EFFECTS
+// ========================================
+
+function playCaseSound(win = false) {
+  try {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    const audio = new AudioContextClass();
+
+    const notes = win
+      ? [440, 554, 659, 880]
+      : [220, 280, 340, 420];
+
+    notes.forEach((frequency, index) => {
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = frequency;
+
+      gain.gain.setValueAtTime(0.0001, audio.currentTime + index * 0.13);
+      gain.gain.exponentialRampToValueAtTime(
+        0.12,
+        audio.currentTime + index * 0.13 + 0.03
+      );
+      gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        audio.currentTime + index * 0.13 + 0.16
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+
+      oscillator.start(audio.currentTime + index * 0.13);
+      oscillator.stop(audio.currentTime + index * 0.13 + 0.18);
+    });
+
+    setTimeout(() => audio.close(), 1200);
+  } catch (error) {
+    console.log("Audio unavailable:", error);
+  }
+}
+
+// ========================================
+// CASE OPEN ANIMATION
+// ========================================
+
+let caseOpening = false;
+
+function showCaseAnimation(title, prize, isShadow = false) {
+  return new Promise(resolve => {
+    const overlay = document.createElement("div");
+    overlay.className = "case-overlay";
+
+    const box = document.createElement("div");
+    box.className = "case-box";
+
+    const heading = document.createElement("div");
+    heading.className = "case-title";
+    heading.textContent = title;
+
+    const reel = document.createElement("div");
+    reel.className = "case-reel rolling";
+    reel.textContent = "🎁";
+
+    const result = document.createElement("div");
+    result.className = "case-result";
+    result.textContent = "OPENING...";
+
+    box.append(heading, reel, result);
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+
+    playCaseSound(false);
+
+    const fakeItems = isShadow
+      ? ["GLACIER", "SHROUD", "REAVER", "LEGENDARY", "EPIC"]
+      : ["0.5 BALL", "1 BALL", "2 BALL", "3 BALL", "REWARD"];
+
+    let count = 0;
+
+    const animation = setInterval(() => {
+      reel.textContent =
+        fakeItems[Math.floor(Math.random() * fakeItems.length)];
+      count++;
+
+      if (count >= 22) {
+        clearInterval(animation);
+
+        reel.classList.remove("rolling");
+        reel.textContent = isShadow
+          ? prize.name
+          : prize + " BALL";
+
+        result.textContent = isShadow
+          ? "SHADOW REWARD!"
+          : "YOU WON " + prize + " BALL!";
+
+        playCaseSound(true);
+
+        const close = document.createElement("button");
+        close.className = "case-close";
+        close.textContent = "CONTINUE";
+
+        close.onclick = () => {
+          overlay.remove();
+          resolve();
+        };
+
+        box.appendChild(close);
+      }
+    }, 110);
+  });
+}
+
+// ========================================
+// NORMAL CASES
+// ========================================
+
 document.querySelectorAll("[data-case]").forEach(btn => {
-  btn.onclick = () => {
+  btn.onclick = async () => {
+    if (caseOpening) return;
+
     const id = btn.dataset.case;
     const item = cases[id];
 
+    if (!item) return;
+
     if (data.points < item.cost) {
-      showModal("NOT ENOUGH BALL", "Bu keysni ochish uchun ball yetarli emas.");
+      showModal(
+        "NOT ENOUGH BALL",
+        "Bu keysni ochish uchun ball yetarli emas."
+      );
       return;
     }
 
-    const prize = item.prizes[
-      Math.floor(Math.random() * item.prizes.length)
-    ];
+    caseOpening = true;
 
-    data.points = Number((data.points - item.cost + prize).toFixed(4));
+    let prize;
+
+    if (id === "1") {
+      prize = getCaseOnePrize();
+    } else {
+      prize = item.prizes[
+        Math.floor(Math.random() * item.prizes.length)
+      ];
+    }
+
+    data.points = Number(
+      (data.points - item.cost + prize).toFixed(4)
+    );
+
     data.xp += 5;
 
     save();
-    showModal("CASE OPENED!", `Sovg‘ang: ${prize} ball!`);
+
+    await showCaseAnimation("CASE " + id, prize);
+
+    caseOpening = false;
   };
 });
 
-// SHADOW CASE
+// ========================================
+// SHADOW CASE REWARDS
+// ========================================
 
 const skins = [
   { name: "Glacier", value: 60 },
@@ -1187,38 +1459,95 @@ const skins = [
   { name: "Rare Skin", value: 5 }
 ];
 
-document.getElementById("shadowCaseBtn").onclick = () => {
-  if (!data.shadow) {
-    showModal("LOCKED", "SHADOW CASE faqat SHADOW akkaunti uchun.");
-    return;
-  }
+// SHADOW CASE REWARD LIST
+const shadowButton = document.getElementById("shadowCaseBtn");
 
-  const week = 7 * 24 * 60 * 60 * 1000;
+if (shadowButton && !document.getElementById("shadowRewardList")) {
+  const rewardPanel = document.createElement("div");
+  rewardPanel.id = "shadowRewardList";
+  rewardPanel.className = "shadow-reward-list";
 
-  if (data.shadowLastOpen && Date.now() - data.shadowLastOpen < week) {
-    const left = week - (Date.now() - data.shadowLastOpen);
-    showModal("SHADOW CASE", "Keyingi ochishgacha: " + formatTime(left));
-    return;
-  }
+  const rewardHeading = document.createElement("h3");
+  rewardHeading.textContent = "✦ SHADOW CASE REWARDS ✦";
 
-  const skin = skins[Math.floor(Math.random() * skins.length)];
+  rewardPanel.appendChild(rewardHeading);
 
-  data.shadowLastOpen = Date.now();
-  data.rewards.push({
-    name: skin.name,
-    value: skin.value,
-    date: new Date().toLocaleDateString()
+  skins.forEach(skin => {
+    const row = document.createElement("div");
+    row.className = "shadow-reward-item";
+
+    const name = document.createElement("span");
+    name.textContent = skin.name;
+
+    const value = document.createElement("strong");
+    value.textContent = skin.value + " BALL";
+
+    row.append(name, value);
+    rewardPanel.appendChild(row);
   });
 
-  data.xp += 20;
-  save();
+  shadowButton.insertAdjacentElement("afterend", rewardPanel);
+}
 
-  showModal(
-    "SHADOW REWARD!",
-    `${skin.name} yutding! Qiymati: ${skin.value} ball.`
-  );
-};
+// ========================================
+// SHADOW CASE OPEN
+// ========================================
 
+if (shadowButton) {
+  shadowButton.onclick = async () => {
+    if (caseOpening) return;
+
+    if (!data.shadow) {
+      showModal(
+        "LOCKED",
+        "SHADOW CASE faqat SHADOW akkaunti uchun."
+      );
+      return;
+    }
+
+    const week = 7 * 24 * 60 * 60 * 1000;
+
+    if (
+      data.shadowLastOpen &&
+      Date.now() - data.shadowLastOpen < week
+    ) {
+      const left = week - (Date.now() - data.shadowLastOpen);
+
+      showModal(
+        "SHADOW CASE",
+        "Keyingi ochishgacha: " + formatTime(left)
+      );
+      return;
+    }
+
+    caseOpening = true;
+
+    const skin = skins[
+      Math.floor(Math.random() * skins.length)
+    ];
+
+    data.shadowLastOpen = Date.now();
+
+    if (!Array.isArray(data.rewards)) {
+      data.rewards = [];
+    }
+
+    data.rewards.push({
+      name: skin.name,
+      value: skin.value,
+      date: new Date().toLocaleDateString()
+    });
+
+    data.xp += 20;
+
+    save();
+
+    await showCaseAnimation("SHADOW CASE", skin, true);
+
+    caseOpening = false;
+  };
+  }
+  
 // SELL REWARD
 
 function sellReward(index) {
