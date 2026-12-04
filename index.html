@@ -1841,7 +1841,9 @@ onAuthStateChanged(auth, async (user) => {
       if (!response.ok) {
         throw new Error(result.error || "Server xatosi");
       }
-
+window.isOwner = result.profile?.rank === "OWNER";
+window.render();
+      
       authStatus.textContent = "Google akkaunt ulandi! Profil saqlandi.";
     } catch (error) {
       console.error(error);
