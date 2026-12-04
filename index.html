@@ -988,7 +988,10 @@ document.querySelectorAll(".nav-btn").forEach(btn => {
 
 // RANK SYSTEM
 
+let isOwner = false;
+
 function getRank() {
+  if (isOwner) return "OWNER";
   if (data.shadow) return "SHADOW";
   if (data.points >= 1500) return "IMPERATOR";
   if (data.points >= 800) return "LEGEND";
@@ -996,7 +999,7 @@ function getRank() {
   if (data.points >= 180) return "PROFESSIONAL";
   if (data.points >= 60) return "USUAL";
   return "DEFAULT";
-}
+  }
 
 function getTapLimit() {
   return data.shadow ? 200 : 120;
